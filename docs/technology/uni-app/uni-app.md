@@ -214,6 +214,23 @@ Apple开发者后台(证书、描述文件、设备 UDID 管理): https://develo
 
 苹果上架后台：https://appstoreconnect.apple.com/
 
+## HBuilderX模式和CLI模式对比
+| 对比项 | HBuilderX可视化模式 | CLI（Vite）模式 |
+| ---- | ---- | ---- |
+| 启动方式 | HBuilderX菜单：运行 → 运行到浏览器/基座 | 命令行：`npm run dev:h5`、`npm run dev:app` |
+| 编辑器 | 必须用HBuilderX（核心） | 编辑器自由：VSCode、WebStorm都可以 |
+| Sass/scss编译 | 依赖HX插件市场的 `dart-sass编译` 插件，**项目不用装sass包** | 需要项目本地安装 `npm i sass -D`，没有HX插件 |
+| 环境变量 NODE_ENV | 运行=development，发行=production，**HX自动注入**；不支持直接`.env`系列文件，自定义环境麻烦 | 命令行自由控制，搭配`cross-env`、`.env/.env.staging`，多环境非常灵活 |
+| 依赖管理 | 大部分编译能力内置，node_modules很干净；只放你自己装的uni_modules/npm包 | 所有编译依赖都在项目node_modules，依赖多、体积大 |
+| uni_modules | 原生完美支持，插件市场一键导入组件 | 支持uni_modules，但配置需要额外处理 |
+| 自定义基座/云打包 | 界面上点菜单，可视化操作，简单 | 命令行打包，或者配置manifest后用HX打包，配置成本更高 |
+| 调试 | HX自带控制台、真机热更新、日志面板 | 靠浏览器devtools、vscode调试插件 |
+| 工程化配置 | 支持，但麻烦，很多工程化生态对HX适配一般 | 天生适配前端工程化，ESLint、Prettier、GitHooks、i18n Ally等开箱即用 |
+| `.env`环境文件 | ⚠️ 原生不友好，不推荐用 | ✅ 标准支持，前端团队主流方案 |
+| 学习上手成本 | 低，适合新手，少敲命令 | 偏高，需要熟悉npm、vite |
+| 跨端一致性 | 官方统一封装，坑少 | vite原生能力更强，但部分uni-app专属能力需要适配 |
+| 项目迁移 | 迁移到CLI要改配置，不能直接复用 | 迁移到HX可视化模式也有适配成本 |
+
 ## 自定义调试基座和正式包区别
 | 对比 | 自定义调试基座（Android / iOS） | 正式包 |
 | ---- | ---- | ---- |
