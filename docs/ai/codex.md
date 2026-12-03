@@ -2,7 +2,7 @@
 
 Codex 是 OpenAI 推出的编码智能体，底层使用专门优化的代码模型，擅长理解完整代码库、自主执行开发任务，并支持 MCP 协议对接各类工具。
 
-## 安装 codex
+## 安装 Codex
 
 cli 工具安装：
 ```
@@ -39,7 +39,7 @@ auth.json:
 
 >备注：优先用`codex login`写入
 
-### codex 使用中转站 api
+### Codex 使用中转站 api
 <!-- 
 ### API 中转站1
 
@@ -58,7 +58,7 @@ https://quickrouter.ai/
 ![alt text](image-10.png)
 
 
-## codex 命令
+## Codex 命令
 
 ### 系统终端命令（直接在 cmd / bash 执行）
 ```bash
@@ -75,7 +75,7 @@ codex doctor
 codex
 ```
 
-### codex 交互shell内命令
+### Codex 交互shell内命令
 > ⚠️ 必须先输入 `codex` 进入会话
 
 | 交互命令 | 作用 |
@@ -127,7 +127,7 @@ memories = true
 Codex 会把 Memories 存放在 Codex 主目录下，默认 ~/.codex
 -->
 
-## VSCode 使用 codex 插件
+## VSCode 使用 Codex 插件
 
 ![alt text](image-14.png)
 

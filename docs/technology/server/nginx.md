@@ -148,8 +148,8 @@ server {
     server_name your-domain.com;
     
     # SSL证书配置
-    ssl_certificate /path/to/cert.pem;
-    ssl_certificate_key /path/to/key.pem;
+    ssl_certificate     /etc/nginx/cert/xxx.pem;
+    ssl_certificate_key /etc/nginx/cert/xxx.key;
 }
 ```
 
