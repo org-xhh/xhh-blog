@@ -85,8 +85,8 @@ import{_ as s,c as a,o as n,a3 as p}from"./chunks/framework.C5U8cnJv.js";const e
 <span class="line"><span>    server_name your-domain.com;</span></span>
 <span class="line"><span>    </span></span>
 <span class="line"><span>    # SSL证书配置</span></span>
-<span class="line"><span>    ssl_certificate /path/to/cert.pem;</span></span>
-<span class="line"><span>    ssl_certificate_key /path/to/key.pem;</span></span>
+<span class="line"><span>    ssl_certificate     /etc/nginx/cert/xxx.pem;</span></span>
+<span class="line"><span>    ssl_certificate_key /etc/nginx/cert/xxx.key;</span></span>
 <span class="line"><span>}</span></span></code></pre></div><h3 id="禁止访问敏感文件" tabindex="-1">禁止访问敏感文件 <a class="header-anchor" href="#禁止访问敏感文件" aria-label="Permalink to &quot;禁止访问敏感文件&quot;">​</a></h3><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>server {</span></span>
 <span class="line"><span>    location ~ /\\.(env|git) {</span></span>
 <span class="line"><span>        deny all;</span></span>
@@ -96,4 +96,4 @@ import{_ as s,c as a,o as n,a3 as p}from"./chunks/framework.C5U8cnJv.js";const e
 <span class="line"><span>sudo nginx -t</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span># 重新加载 Nginx (不中断服务)</span></span>
-<span class="line"><span>sudo nginx -s reload</span></span></code></pre></div>`,30),i=[l];function o(c,r,h,d,g,u){return n(),a("div",null,i)}const m=s(t,[["render",o]]);export{_ as __pageData,m as default};
+<span class="line"><span>sudo nginx -s reload</span></span></code></pre></div>`,30),i=[l];function o(c,r,h,d,g,u){return n(),a("div",null,i)}const x=s(t,[["render",o]]);export{_ as __pageData,x as default};

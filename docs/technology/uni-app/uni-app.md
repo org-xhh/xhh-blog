@@ -185,9 +185,10 @@ uni-app => 运行 => 运行到手机或模拟器 => 运行到iOS 模拟器 App �
 
 ## 发行
 
-### 发布为h5
+### 发布 h5
 
-发行 - 网站-PC Web或 手机 H5
+发行 => 网站-PC Web或手机H5
+
 打包文件目录：unpackage\dist\build\web
 
 
