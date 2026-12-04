@@ -34,4 +34,4 @@ import{_ as s,c as n,o as a,a3 as p}from"./chunks/framework.C5U8cnJv.js";const x
 <span class="line"><span>    root   E:\\xhh\\myproject\\xhh-project\\dist;</span></span>
 <span class="line"><span>    index  index.html index.htm;</span></span>
 <span class="line"><span>    try_files $uri $uri/ /index.html;</span></span>
-<span class="line"><span>}</span></span></code></pre></div><h2 id="云服务器部署" tabindex="-1">云服务器部署 <a class="header-anchor" href="#云服务器部署" aria-label="Permalink to &quot;云服务器部署&quot;">​</a></h2>`,15),i=[l];function t(c,o,r,h,d,g){return a(),n("div",null,i)}const m=s(e,[["render",t]]);export{x as __pageData,m as default};
+<span class="line"><span>}</span></span></code></pre></div>`,14),i=[l];function t(c,o,r,h,d,g){return a(),n("div",null,i)}const m=s(e,[["render",t]]);export{x as __pageData,m as default};
