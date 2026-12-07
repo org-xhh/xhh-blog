@@ -16,29 +16,63 @@ python -m pip --version
 ```
 
 ## 运行
-在终端运行：
+1.在终端运行
 ```
 python
 ```
 ![alt text](image.png)
 
-在 VSCode 中运行：
+2.在 VSCode 中运行
 
-先安装 Microsoft 出品的 Python 插件，然后新建 .py 文件，点击右上角运行按钮。 
+先安装 Microsoft 出品的 Python 插件，然后新建 .py 文件，点击右上角运行按钮
+
 ![alt text](image-1.png)
 
-运行Python文件：
+3.运行Python文件
 ```
 python test.py
 ```
+
+> 很多 Linux / Mac 系统没有 `python` 命令，需要用 `python3 test.py`；pip 对应 `pip3`。
+
+## 命名
+
+user_name 格式
+
+## 缩进
+
+规范用 4 个空格，不要用 Tab。
+
+VSCode 设置：
+
+1.打开设置，搜索 `editor.insertSpaces`，勾选（按 Tab 键时自动插入空格）
+
+2.`editor.tabSize` 设置为 `4`
 
 ## 变量
 变量名支持字母、下划线、数字。但不能在变量名里加入空格，不能以数字开头。
 
 变量名 = 值
-```
+```python
+# 字符串
 msg = "你好"
 print(msg)
+
+# 数字（整数、浮点数）
+num1 = 10
+num2 = 3.14
+# 布尔
+is_ok = True
+is_no = False
+# None 空值
+val = None
+```
+
+## 运算符
+```python
+a = 1 + 2
+b = 10 % 3  # 取余数
+c = 2 ** 3  # 2 的 3 次方
 ```
 
 ## 注释
@@ -99,6 +133,12 @@ food_list.remove("薯片")
 
 # pop: 删除指定索引的元素
 food_list.pop(1)
+
+# 切片：获取列表的部分元素
+print(food_list[0:2]) # ["糖果", "巧克力"]
+
+# 判断是否存在
+"糖果" in food_list
 ```
 
 ## 字典
@@ -108,8 +148,15 @@ grade = {
     "js": 99,
     "css": 88
 }
+# 返回100
+print(grade['html'])
 
-print(grade['js'])
+# 找到js返回99；找不到返回0
+print(grade.get("js", 0))   
+
+# 遍历字典
+for k, v in grade.items():
+    print(k, v)
 ```
 
 ## 函数
@@ -117,6 +164,7 @@ print(grade['js'])
 # 定义函数
 def 函数名(参数1, 参数2, ...):
     代码块
+    return 返回值
 
 # 调用函数
 函数名()
@@ -144,9 +192,19 @@ print(s1.name)
 ```
 
 ## 引入模块
+```python
+# 导入整个模块
+import math
+print(math.sqrt(4))
+
+# 从模块导入指定内容
+from math import sqrt
+print(sqrt(9))
+
+# 别名
+import math as m
 ```
-import 模块名
-```
+> 自己写的文件名字不要和内置模块重名（不要写 `math.py`、`requests.py`）
 
 ## 接口
 先安装依赖
