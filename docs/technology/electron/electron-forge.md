@@ -260,3 +260,13 @@ updateElectronApp({
   updateInterval: '1 hour'
 })
 ```
+
+更新示例：
+
+1.下载 v1.0.2 release 里的 Setup.exe，双击安装;
+
+2.装好后启动，程序自己会去检查并自动下载 1.0.3 的 full.nupkg；
+
+3.下载完成后弹窗提示 新版本已下载完成是否重启更新
+
+<!-- ![alt text](image-7.png) -->

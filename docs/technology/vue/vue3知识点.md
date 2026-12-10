@@ -406,7 +406,21 @@ watchEffect((onInvalidate) => {
 
 ## v-memo
 
-长列表或复杂组件，可以使用v-memo缓存渲染结果，仅当依赖数据变化时才重新渲染，减少 DOM 操作。
+长列表或复杂组件，可以使用v-memo缓存渲染结果，仅当依赖数据变化时才重新渲染，依赖不变直接复用vnode。
+```
+<template>
+  <div v-memo="[item.id, item.status]">
+    <Comp :data="item" />
+  </div>
+</template>
+```
+
+## v-once
+
+完全静态节点，只渲染一次，后续更新跳过diff
+```
+<div v-once class="tip">本页面数据仅供参考</div>
+```
 
 ## 标签 ref 属性
 
@@ -725,7 +739,7 @@ Vue Router的import()语法，底层就是用的defineAsyncComponent
 交互触发：
 
 ```
-// show 为 true 时才加载 AboutComp
+// show 为 true 时才请求加载 AboutComp 代码
 <AboutComp v-if="show" />
 const AboutComp = defineAsyncComponent(() => import('../About.vue'))
 ```
@@ -738,6 +752,52 @@ const MyComponentComp = defineAsyncComponent({
   delay: 200,                         // 延迟200ms再显示loading组件
   timeout: 3000,                      // 超时时间
 })
+```
+
+## Suspense
+
+defineAsyncComponent + Suspense 实现组件懒加载，配合骨架屏
+
+<!--
+```
+<template>
+  <div>{{ str }}</div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+await new Promise((resolve) => setTimeout(() => {
+  resolve()
+}, 2000))
+let str = ref('你好，异步组件')
+</script>
+```
+
+```
+<Suspense>
+  <template #default>
+    <AsyncComponent />
+  </template>
+  <template v-slot:fallback>
+    <h3>Loading...</h3>
+  </template>
+</Suspense>
+```
+
+2s的Loading，后显示组件
+-->
+```
+<script setup>
+  import { defineAsyncComponent, Suspense } from 'vue'
+  const TestComp = defineAsyncComponent(() => import('./TestComp.vue'))
+</script>
+
+<template>
+  <Suspense>
+    <TestComp />
+    <template #fallback>加载中...</template>
+  </Suspense>
+</template>
 ```
 
 ## keep-alive
@@ -1354,36 +1414,7 @@ const msg = debouncedRef('', 500)
 
 ![alt text](image-13.png)
 
-## Suspense
 
-具有异步功能的组件用 &lt;Suspense&gt; 包装。
-
-```
-<template>
-  <div>{{ str }}</div>
-</template>
-
-<script setup>
-import { ref } from 'vue'
-await new Promise((resolve) => setTimeout(() => {
-  resolve()
-}, 2000))
-let str = ref('你好，异步组件')
-</script>
-```
-
-```
-<Suspense>
-  <template #default>
-     <AsyncComponent />
-  </template>
-  <template v-slot:fallback>
-    <h3>Loading...</h3>
-  </template>
-</Suspense>
-```
-
-2s的Loading，后显示组件
 
 ## 样式穿透
 
@@ -1457,3 +1488,5 @@ renderChunkData() {
   })
 }
 ```
+
+4.vue-virtual-scroller、@tanstack/vue-virtual
