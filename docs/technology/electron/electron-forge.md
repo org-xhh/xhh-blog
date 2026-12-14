@@ -153,7 +153,7 @@ makers: {
   new MakerZIP({}, ['darwin'])
 }
 ```
-打包：
+打包，在 package 基础上，按 makers 配置生成平台安装包：
 ```
 npm run make
 ```
