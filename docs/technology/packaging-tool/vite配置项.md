@@ -1,5 +1,5 @@
 vite.base.ts:
-```
+```js
 // 导入Vite的defineConfig函数，用于定义Vite配置
 import { defineConfig } from 'vite';
 // 导入Vue插件，用于支持Vue组件
@@ -93,11 +93,11 @@ export default defineConfig({
         // 预构建这些包
         include: ['vue', 'vue-router', 'lodash-es'],
         exclude: [] // 强制排除，不要预构建
-    },
+    }
 })
 ```
 vite.dev.ts:
-```
+```js
 // defineConfig用于定义Vite配置，mergeConfig用于合并配置
 import { defineConfig, mergeConfig } from 'vite';
 
@@ -127,13 +127,13 @@ export default defineConfig(
                 sourcemap: true,
                 // 开发环境不压缩代码，提高构建速度
                 minify: false,
-            },
+            }
         })
     )
 )
 ```
 vite.prod.ts:
-```
+```js
 // defineConfig用于定义Vite配置，mergeConfig用于合并配置
 import { defineConfig, mergeConfig } from 'vite';
 
@@ -230,10 +230,10 @@ export default defineConfig(
                             axios: ['axios'],
                             // 将@vueuse/core打包到@vueuse/core chunk
                             '@vueuse/core': ['@vueuse/core'],
-                        },
-                    },
-                },
-            },
+                        }
+                    }
+                }
+            }
         })
     )
 )

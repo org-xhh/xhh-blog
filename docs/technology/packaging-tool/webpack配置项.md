@@ -1,5 +1,5 @@
 webpack.base.cjs:
-```
+```js
 // 导入 Node.js 内置的 path 模块，用于处理文件路径
 const path = require('path');
 // 导入 vue-loader 插件，用于处理 .vue 文件
@@ -134,13 +134,13 @@ module.exports = {
                 test: /\.(png|jpe?g|gif|webp)$/i,
                 // 使用 file-loader 处理，将图片文件复制到输出目录并返回文件路径
                 use: 'file-loader',
-            },
-        ],
-    },
+            }
+        ]
+    }
 }
 ```
 webpack.dev.cjs:
-```
+```js
 // 导入 webpack-merge 模块，用于合并 webpack 配置
 const { merge } = require('webpack-merge');
 // 导入基础配置文件
@@ -209,7 +209,7 @@ module.exports = merge(baseConfig, {
 })
 ```
 webpack.prod.cjs:
-```
+```js
 // 导入 webpack-merge 模块，用于合并 webpack 配置
 const { merge } = require('webpack-merge');
 // 导入基础配置文件
@@ -220,6 +220,8 @@ const TerserPlugin = require('terser-webpack-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 // 导入 BundleAnalyzerPlugin，用于分析打包后的文件结构和大小
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
+// gzip 压缩插件，用于压缩输出的文件，减小文件体积
+const CompressionPlugin = require('compression-webpack-plugin')
 
 // 合并基础配置和生产环境配置
 module.exports = merge(baseConfig, {
@@ -234,6 +236,29 @@ module.exports = merge(baseConfig, {
         chunkFilename: 'js/[name].[contenthash:8].js'
     },
     devtool: 'hidden-source-map',
+    plugins: [
+        new CompressionPlugin({
+            // 压缩算法，使用 gzip
+            algorithm: 'gzip',
+            // 匹配需要压缩的文件类型
+            test: /\.(js|css|html|svg)$/,
+            // 压缩后文件的命名规则，保留原始文件名和路径，并添加 .gz 后缀
+            filename: '[path][base].gz',
+            // 自定义文件名生成函数
+            // filename(pathData) {
+            //    if (/\.svg$/.test(pathData.filename)) {
+            //      return 'static/svg/[path][base].gz'
+            //    }
+            //    return '[path][base].gz'
+            // },
+            // 压缩后文件的最小大小，单位为字节
+            threshold: 10240,
+            // 压缩比率，只有当压缩比率小于该值时才会生成压缩文件
+            minRatio: 0.8,
+            // 是否删除原始文件，false 表示保留原始文件
+            deleteOriginalAssets: false,
+        }),
+    ],
     // 优化配置
     optimization: {
         // 启用代码压缩
@@ -357,7 +382,7 @@ module.exports = merge(baseConfig, {
         runtimeChunk: {
             // 运行时代码的输出文件名
             name: 'runtime',
-        },
+        }
     }
 })
 ```
