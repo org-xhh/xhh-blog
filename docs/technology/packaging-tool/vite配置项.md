@@ -142,6 +142,8 @@ import { visualizer } from 'rollup-plugin-visualizer';
 
 // 导入Gzip压缩插件，用于压缩静态资源
 import Compression from 'vite-plugin-compression';
+// 新版
+// import viteCompression2 from 'vite-plugin-compression2'
 
 // 导入公共配置
 import baseConfig from './vite.base.ts';
@@ -170,7 +172,7 @@ export default defineConfig(
                     // 显示brotli压缩后的大小
                     brotliSize: true,
                     // 报告生成路径
-                    filename: 'dist/stats.html',
+                    filename: 'dist/stats.html'
                 }),
 
                 // Gzip压缩插件配置
@@ -183,9 +185,28 @@ export default defineConfig(
                     threshold: 10240,
                     // 压缩算法
                     algorithm: 'gzip',
-                    // 压缩文件扩展名
+                    // 压缩文件扩展名；Nginx 配置 `gzip_static on;` 优先返回预压缩文件；
                     ext: '.gz',
+                    // 老版本用 ext；新版支持 filename
+                    filename: '[path][base].gz',
+                    deleteOriginFile: false
                 }),
+                // viteCompression2({
+                //     // 支持一次配置多算法；Nginx 配置 `brotli_static on`
+                //     algorithms: ['gzip', 'brotliCompress'],
+                //     threshold: 10240,
+                //     // 不写 filename，自动产出 xxx.js.gz、xxx.js.br
+                //     filename(fileInfo, algorithm) {
+                //         const extMap = {
+                //             gzip: '.gz',
+                //             brotliCompress: '.br'
+                //         }
+                //         return `[path][base]${extMap[algorithm]}`
+                //     },
+                //     deleteOriginalAssets: false,
+                //     include: /\.(js|css|html|svg|json)$/,
+                //     exclude: /\.(png|jpe?g|gif|webp|woff2?)$/,
+                // })
             ],
 
             // 配置构建选项
@@ -196,8 +217,10 @@ export default defineConfig(
                 assetsDir: 'assets',
                 // 生产环境禁用sourcemap，减少文件大小
                 sourcemap: false,
-                // 生产环境使用terser进行代码压缩
+                // 生产环境使用terser进行代码压缩；默认：esbuild / 新版 oxc
                 minify: 'terser',
+                // 压缩 CSS
+                cssMinify: true，
 
                 // terser压缩配置
                 terserOptions: {

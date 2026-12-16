@@ -127,8 +127,11 @@ http {
     gzip_vary on; # 告诉客户端支持 Gzip
     gzip_disable "msie6"; # 对旧 IE 不启用
 
-    # 优先使用 br
-    brotli on;
+    # Nginx 拿原始文件实时压缩返回；br 优先级高于 gzip
+    # brotli on;
+    # 开启 brotli 时，Nginx 自动在响应头加上 `Vary: Accept-Encoding`
+    # 这个资源的返回内容，取决于客户端的 `Accept-Encoding` 请求头(br, gzip)
+    # brotli_vary on;
 }
 ```
 
