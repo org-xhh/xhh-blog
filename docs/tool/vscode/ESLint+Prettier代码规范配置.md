@@ -128,7 +128,22 @@ eslint配置文件：
   extends: ['eslint:recommended', 'plugin:prettier/recommended']
 }
 ```
-
+.vscode/settings.json 推荐配置:
+```json
+{
+  // prettier 格式化
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // vue 强制走 prettier，覆盖 Volar 自带格式化
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // 保存自动修复语法问题，遵循项目 `.eslintrc` 规则
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}
+```
 
 2. eslint 作为格式化器
 

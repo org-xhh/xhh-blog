@@ -276,3 +276,18 @@ const data2 = await resp2.json();
 console.log('post请求结果: ', data2)
 """
 ```
+
+### FastAPI 接口函数参数来源对照表
+
+| 函数参数写法 | 取值来源 | 示例 |
+| ---- | ---- | ---- |
+| `val: str`（基础类型，无其他标记） | Query 查询参数 | `?val=abc` |
+| `val: str = Query(default=None, min_length=2, max_length=10)` | 显式写 `Query()` 一般是为了加校验、说明、别名 |
+| `val: str = Path(...)` | URL 路径参数 | `/xxx/{val}` |
+| `data: LoginModel`（Pydantic BaseModel） | 请求 Body，默认 JSON | 前端传 json |
+| `req: Request` | 框架注入完整请求对象 | 获取 headers、ip、cookie 等 |
+| `val: str = Header(None)` | 请求头 | 读取名字为`val`的请求头 |
+| `val: str = Header(default=None, alias="Authorization")` | 请求头，精确读取指定 header | 读取 `Authorization` |
+| `val: str = Cookie(None)` | Cookie | 读取 cookie 值 |
+| `file: UploadFile = File(...)` | form-data 文件 | 上传文件 |
+
