@@ -49,9 +49,9 @@ import{_ as s,c as n,o as a,a3 as p}from"./chunks/framework.C5U8cnJv.js";const m
 <span class="line"><span>})</span></span>
 <span class="line"><span>onUnmounted(() =&gt; {</span></span>
 <span class="line"><span>    window.removeEventListener(&quot;resize&quot;, setScale)</span></span>
-<span class="line"><span>});</span></span>
+<span class="line"><span>})</span></span>
 <span class="line"><span> </span></span>
 <span class="line"><span>.scale-ele {</span></span>
 <span class="line"><span>    transform-origin: 0 0;</span></span>
 <span class="line"><span>    transition: 0.3s;</span></span>
-<span class="line"><span>}</span></span></code></pre></div><p>三、autofit.js</p><p><a href="https://www.npmjs.com/package/autofit.js" target="_blank" rel="noreferrer">https://www.npmjs.com/package/autofit.js</a></p>`,7),t=[l];function i(c,o,d,r,h,u){return a(),n("div",null,t)}const b=s(e,[["render",i]]);export{m as __pageData,b as default};
+<span class="line"><span>}</span></span></code></pre></div><p>备注：echarts图表放大模糊的话，可以给 echarts.init 的第三个参数传参 devicePixelRatio，放大多少倍（上限设2），画布就多分配多少像素。</p><p>三、autofit.js</p><p><a href="https://www.npmjs.com/package/autofit.js" target="_blank" rel="noreferrer">https://www.npmjs.com/package/autofit.js</a></p>`,8),t=[l];function i(c,o,d,r,h,u){return a(),n("div",null,t)}const b=s(e,[["render",i]]);export{m as __pageData,b as default};

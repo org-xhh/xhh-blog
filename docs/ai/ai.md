@@ -275,3 +275,15 @@ openskills list
 | 书生（Intern）系列 | 上海人工智能实验室 | Intern-S2、InternVL3.5、Sage 系列 | 科研背景强，侧重科学多模态推理、长程 Agent；Sage 面向新一代交互、端侧方向，开源社区活跃 |
 | 阶跃（Step）系列 | 阶跃星辰（StepFun） | Step-5 | 阶跃新一代旗舰基座，面向编程、软件工程、专业知识、智能体任务，MoE 架构，综合推理与任务执行效率优秀 |
 | 可灵（Kling） | 快手 | Kling 视频大模型 | 主打视频生成多模态模型，动态画面生成能力突出 |
+
+## 国外AI大模型
+| 模型名称 | 开发主体 | 代表性最新模型 | 简要介绍 |
+| ---- | ---- | ---- | ---- |
+| GPT 系列 | OpenAI（美国） | GPT‑6.3 Astra、o4‑mini、GPT‑OSS | 国际标杆闭源旗舰，原生多模态、视频音频输入、计算机操作、Agent 能力强；GPT‑OSS 为开源版本，适合开发者二次开发 |
+| Claude 系列 | Anthropic（美国） | Claude Opus 5.6、Claude Sonnet 5.6 | 主打长上下文、严谨推理、文档深度分析、前端可视化与代码仿真，安全对齐能力突出 |
+| Gemini 系列 | Google DeepMind（美国） | Gemini 4 Carbon、Gemini 4 Neon、Gemma 开源系列 | 谷歌自研多模态大模型，深度结合搜索、Google 生态；Gemma 面向开源社区，适合本地部署 |
+| Grok 系列 | xAI → SpaceXAI → SpaceXSI（美国） | Grok 4.7 | 风格活泼，实时信息能力强，原生对接 X（Twitter），适合时事、创意、对话类场景 |
+| Meta 大模型系列 | Meta AI（美国） | Muse Wonder、Llama 4 系列 | 开源生态极强，Llama 广泛被社区二次微调；Muse 为新一代闭源 API 旗舰，兼顾 Agent、多模态 |
+| Mistral 系列 | Mistral AI（法国） | Mistral Large 4、Devstral | 欧洲头部，兼顾高性能开源权重与商用 API，速度快、性价比高，代码与推理表现均衡 |
+| Command 系列 | Cohere（加拿大） | Command R+、Aya 多语言系列 | 企业检索增强 RAG 与多语种是强项，Aya 系列支持大量小语种 |
+| Amazon Nova 系列 | Amazon（美国） | Nova Pro、Nova Lite | 亚马逊自研，深度集成 AWS 云生态，面向企业业务、知识库、多模态应用 |
